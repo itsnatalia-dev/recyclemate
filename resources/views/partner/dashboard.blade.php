@@ -4,7 +4,14 @@
     <x-ui.page-header
         title="Dashboard Mitra"
         description="Pantau setoran masuk dan jadwal operasional lokasimu."
-    />
+    >
+        <x-slot name="actions">
+            <x-ui.button href="{{ route('partner.deposits.index') }}">
+                <x-ui.icon name="truck" class="h-4 w-4" />
+                Setoran masuk
+            </x-ui.button>
+        </x-slot>
+    </x-ui.page-header>
 
     @if ($partner === null)
         <x-ui.empty-state
@@ -48,12 +55,14 @@
                 @else
                     <ul class="divide-y divide-ink-200">
                         @foreach ($recentDeposits as $deposit)
-                            <li class="flex items-center justify-between gap-3 px-5 py-3">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-ink-900">{{ $deposit->user->name }}</p>
-                                    <p class="text-xs text-ink-500">{{ $deposit->scheduled_at->translatedFormat('j M Y, H:i') }} · {{ $deposit->method->label() }}</p>
-                                </div>
-                                <x-ui.status-badge :status="$deposit->status" class="shrink-0" />
+                            <li>
+                                <a href="{{ route('partner.deposits.show', $deposit) }}" class="flex items-center justify-between gap-3 px-5 py-3 transition hover:bg-ink-50/70">
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-ink-900">{{ $deposit->user->name }}</p>
+                                        <p class="text-xs text-ink-500">{{ $deposit->scheduled_at->translatedFormat('j M Y, H:i') }} · {{ $deposit->method->label() }}</p>
+                                    </div>
+                                    <x-ui.status-badge :status="$deposit->status" class="shrink-0" />
+                                </a>
                             </li>
                         @endforeach
                     </ul>
@@ -61,8 +70,16 @@
             </x-ui.card>
         </div>
 
-        <x-ui.alert type="info" class="mt-6">
-            Modul verifikasi berat aktual dan perhitungan poin otomatis akan hadir pada fase berikutnya.
-        </x-ui.alert>
+        <x-ui.card class="mt-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-base font-semibold text-ink-900">Verifikasi setoran menunggu</h2>
+                    <p class="mt-1 max-w-xl text-sm text-ink-500">
+                        Timbang berat aktual per kategori, lalu verifikasi. Poin warga dihitung dan ditambahkan otomatis.
+                    </p>
+                </div>
+                <x-ui.button href="{{ route('partner.deposits.index') }}" class="shrink-0">Buka setoran masuk</x-ui.button>
+            </div>
+        </x-ui.card>
     @endif
 </x-app-layout>

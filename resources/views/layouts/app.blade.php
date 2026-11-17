@@ -107,6 +107,10 @@
                             <x-ui.alert type="success" class="mb-5">{{ session('status') }}</x-ui.alert>
                         @endif
 
+                        @if (session('error'))
+                            <x-ui.alert type="danger" class="mb-5">{{ session('error') }}</x-ui.alert>
+                        @endif
+
                         @if ($errors->any())
                             <x-ui.alert type="danger" class="mb-5">
                                 <div>

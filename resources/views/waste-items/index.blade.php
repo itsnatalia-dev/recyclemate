@@ -6,6 +6,10 @@
         description="Catatan sampah yang sudah kamu pilah dan siap diajukan ke mitra."
     >
         <x-slot name="actions">
+            @if ($draftCount > 0)
+                <x-ui.button href="{{ route('deposits.create') }}" variant="secondary">Ajukan setoran</x-ui.button>
+            @endif
+
             <x-ui.button href="{{ route('waste-items.create') }}">
                 <x-ui.icon name="plus" class="h-4 w-4" />
                 Catat sampah
@@ -31,11 +35,22 @@
         />
     </div>
 
-    <div class="mt-6">
-        <x-ui.alert type="info">
-            Pengajuan setoran ke mitra akan tersedia pada fase berikutnya. Untuk sekarang, lengkapi catatan sampah dan pastikan kondisinya sudah bersih.
-        </x-ui.alert>
-    </div>
+    <x-ui.alert type="{{ $draftCount > 0 ? 'success' : 'info' }}" class="mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <p>
+                @if ($draftCount > 0)
+                    <span class="font-semibold">{{ number_format($draftCount, 0, ',', '.') }} draf catatan sampah</span>
+                    siap diajukan ke mitra. Tarif poin dikunci saat setoran diajukan.
+                @else
+                    Catatan sampah bisa diajukan ke mitra setelah kamu menambahkan draf baru.
+                @endif
+            </p>
+
+            @if ($draftCount > 0)
+                <x-ui.button href="{{ route('deposits.create') }}" variant="secondary" size="sm">Pilih dan ajukan</x-ui.button>
+            @endif
+        </div>
+    </x-ui.alert>
 
     <x-ui.card class="mt-6" :padding="false">
         <div class="card-header">

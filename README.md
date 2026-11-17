@@ -15,7 +15,7 @@ Dokumen produk: [`prd.md`](prd.md) (jika tersedia di root proyek).
 
 ## Status implementasi
 
-Fondasi (Fase 0–2) dan modul katalog & pencatatan sampah (Fase 3–4) sudah tersedia:
+Fondasi (Fase 0–2) serta modul katalog, pencatatan sampah, dan setoran (Fase 3–5) sudah tersedia:
 
 - Setup proyek, Tailwind CSS 4, dan MySQL
 - Skema database lengkap: kategori sampah, catatan sampah, mitra, setoran, item setoran, buku mutasi poin, reward, redemption, activity log, notifikasi
@@ -26,8 +26,13 @@ Fondasi (Fase 0–2) dan modul katalog & pencatatan sampah (Fase 3–4) sudah te
 - Katalog & panduan pemilahan publik: daftar kategori, pencarian, contoh barang, cara memilah, dan cara membersihkan (`/panduan`)
 - Direktori mitra bank sampah publik: lokasi, jam operasional, dan kategori yang diterima (`/mitra`)
 - Pencatatan sampah warga: CRUD catatan, unggah foto, dan estimasi poin otomatis berdasarkan tarif kategori (`/sampah-saya`)
+- Pengajuan setoran warga: pilih draf catatan (digabung per kategori), mitra, metode antar sendiri/dijemput, dan jadwal (`/setoran`)
+- Pembatalan setoran oleh warga selama belum diverifikasi; catatan sampah otomatis kembali menjadi draf
+- Verifikasi mitra: konfirmasi setoran, penjemputan, penolakan dengan alasan, serta input berat aktual per kategori (`/partner/setoran`)
+- Poin otomatis dari berat aktual × tarif yang dikunci saat pengajuan, dicatat di buku mutasi poin append-only dan ditambahkan ke saldo warga
+- Panel admin: kelola kategori & poin, mitra bank sampah, pengguna & peran, reward, serta log aktivitas baca-saja (`/admin`)
 
-Fitur berikutnya: pengajuan setoran, verifikasi mitra + poin otomatis, riwayat & dampak, panel admin lengkap.
+Fitur berikutnya: riwayat & dampak warga, penukaran reward, dan notifikasi.
 
 ## Setup lokal
 
@@ -73,6 +78,10 @@ Semua akun memakai password `password`.
 | Warga | `warga@recyclemate.test` | `/dashboard` |
 
 Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, dan tiga reward contoh.
+
+Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi.
+
+Alur demo admin: masuk sebagai admin, buka `/admin` untuk melihat ringkasan platform. Dari sana kelola kategori & tarif poin, daftarkan lokasi mitra beserta kategori yang diterima, buat akun dan ubah peran, atur katalog reward, serta telusuri log aktivitas. Penghapusan data yang sudah dipakai setoran akan ditolak dan disarankan menonaktifkannya.
 
 ## Pengujian
 

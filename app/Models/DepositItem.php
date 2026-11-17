@@ -51,4 +51,12 @@ class DepositItem extends Model
     {
         return $this->belongsTo(WasteCategory::class, 'waste_category_id');
     }
+
+    /**
+     * Estimated points based on the rate snapshotted when the deposit was submitted.
+     */
+    public function estimatedPoints(): int
+    {
+        return (int) round((float) $this->estimated_weight * $this->points_per_kg);
+    }
 }

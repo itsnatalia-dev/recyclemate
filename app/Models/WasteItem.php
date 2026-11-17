@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'user_id',
+    'deposit_id',
     'waste_category_id',
     'estimated_weight',
     'quantity',
@@ -53,6 +54,14 @@ class WasteItem extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(WasteCategory::class, 'waste_category_id');
+    }
+
+    /**
+     * @return BelongsTo<Deposit, $this>
+     */
+    public function deposit(): BelongsTo
+    {
+        return $this->belongsTo(Deposit::class);
     }
 
     /**

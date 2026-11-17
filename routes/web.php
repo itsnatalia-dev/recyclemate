@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepositController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PartnerDirectoryController;
@@ -21,6 +22,12 @@ Route::middleware(['auth', 'role:user'])->group(function () {
         ->parameters(['sampah-saya' => 'wasteItem'])
         ->names('waste-items')
         ->except(['show']);
+
+    Route::get('setoran', [DepositController::class, 'index'])->name('deposits.index');
+    Route::get('setoran/baru', [DepositController::class, 'create'])->name('deposits.create');
+    Route::post('setoran', [DepositController::class, 'store'])->name('deposits.store');
+    Route::get('setoran/{deposit}', [DepositController::class, 'show'])->name('deposits.show');
+    Route::post('setoran/{deposit}/batal', [DepositController::class, 'cancel'])->name('deposits.cancel');
 });
 
 Route::middleware('auth')->group(function () {

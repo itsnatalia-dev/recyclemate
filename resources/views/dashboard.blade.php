@@ -10,6 +10,7 @@
                 <x-ui.icon name="plus" class="h-4 w-4" />
                 Catat sampah
             </x-ui.button>
+            <x-ui.button href="{{ route('deposits.create') }}" variant="secondary">Ajukan setoran</x-ui.button>
         </x-slot>
     </x-ui.page-header>
 
@@ -22,12 +23,20 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-5">
         <x-ui.card class="lg:col-span-3" title="Setoran terbaru" description="Lima pengajuan setoran terakhir." :padding="false">
+            <x-slot name="actions">
+                <a href="{{ route('deposits.index') }}" class="text-sm font-semibold text-brand-700 hover:underline">Lihat semua</a>
+            </x-slot>
+
             @if ($recentDeposits->isEmpty())
                 <div class="p-5">
                     <x-ui.empty-state
                         title="Belum ada setoran"
                         description="Mulai dari botol plastik atau kardus bekas di rumahmu. Catat sampahmu, lalu ajukan setoran ke mitra terdekat."
-                    />
+                    >
+                        <x-slot name="action">
+                            <x-ui.button href="{{ route('deposits.create') }}">Ajukan setoran</x-ui.button>
+                        </x-slot>
+                    </x-ui.empty-state>
                 </div>
             @else
                 <div class="overflow-x-auto">
@@ -39,6 +48,7 @@
                                 <th>Metode</th>
                                 <th>Status</th>
                                 <th class="text-right">Poin</th>
+                                <th class="text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -49,6 +59,9 @@
                                     <td>{{ $deposit->method->label() }}</td>
                                     <td><x-ui.status-badge :status="$deposit->status" /></td>
                                     <td class="text-right font-semibold">{{ number_format($deposit->total_points, 0, ',', '.') }}</td>
+                                    <td class="text-right">
+                                        <a href="{{ route('deposits.show', $deposit) }}" class="text-sm font-semibold text-brand-700 hover:underline">Detail</a>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -84,7 +97,10 @@
                     Catat sampah yang sudah kamu pilah, lengkapi estimasi beratnya, lalu ajukan setoran ke mitra bank sampah terdekat.
                 </p>
             </div>
-            <x-ui.button href="{{ route('waste-items.index') }}" variant="secondary" class="shrink-0">Lihat sampah saya</x-ui.button>
+            <div class="flex flex-wrap items-center gap-2">
+                <x-ui.button href="{{ route('deposits.create') }}" variant="secondary" class="shrink-0">Ajukan setoran</x-ui.button>
+                <x-ui.button href="{{ route('waste-items.index') }}" variant="secondary" class="shrink-0">Lihat sampah saya</x-ui.button>
+            </div>
         </div>
     </div>
 </x-app-layout>

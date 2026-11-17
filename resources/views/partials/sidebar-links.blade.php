@@ -2,7 +2,7 @@
     $user = Auth::user();
     $active = 'sidebar-link sidebar-link-active';
     $idle = 'sidebar-link';
-    $soon = 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-400';
+    $soon = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-400';
 @endphp
 
 @if ($user->isUser())
@@ -16,16 +16,14 @@
             <x-ui.icon name="trash" />
             Sampah Saya
         </a>
-        <span class="{{ $soon }}" aria-disabled="true">
+        <a href="{{ route('deposits.create') }}" class="{{ request()->routeIs('deposits.create') ? $active : $idle }}">
             <x-ui.icon name="plus" />
             Ajukan Setoran
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
-        <span class="{{ $soon }}" aria-disabled="true">
+        </a>
+        <a href="{{ route('deposits.index') }}" class="{{ request()->routeIs('deposits.index') || request()->routeIs('deposits.show') ? $active : $idle }}">
             <x-ui.icon name="history" />
             Riwayat Setoran
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
+        </a>
         <span class="{{ $soon }}" aria-disabled="true">
             <x-ui.icon name="gift" />
             Poin & Reward
@@ -41,16 +39,10 @@
             <x-ui.icon name="dashboard" />
             Dashboard Mitra
         </a>
-        <span class="{{ $soon }}" aria-disabled="true">
+        <a href="{{ route('partner.deposits.index') }}" class="{{ request()->routeIs('partner.deposits.*') ? $active : $idle }}">
             <x-ui.icon name="truck" />
-            Setoran Masuk
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
-        <span class="{{ $soon }}" aria-disabled="true">
-            <x-ui.icon name="scale" />
-            Verifikasi Setoran
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
+            Setoran & Verifikasi
+        </a>
         <span class="{{ $soon }}" aria-disabled="true">
             <x-ui.icon name="chart" />
             Rekap Sampah
@@ -66,26 +58,26 @@
             <x-ui.icon name="dashboard" />
             Dashboard Statistik
         </a>
-        <span class="{{ $soon }}" aria-disabled="true">
+        <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? $active : $idle }}">
             <x-ui.icon name="tag" />
             Kategori & Poin
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
-        <span class="{{ $soon }}" aria-disabled="true">
+        </a>
+        <a href="{{ route('admin.partners.index') }}" class="{{ request()->routeIs('admin.partners.*') ? $active : $idle }}">
+            <x-ui.icon name="store" />
+            Kelola Mitra
+        </a>
+        <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? $active : $idle }}">
             <x-ui.icon name="users" />
-            Mitra & Pengguna
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
-        <span class="{{ $soon }}" aria-disabled="true">
+            Pengguna
+        </a>
+        <a href="{{ route('admin.rewards.index') }}" class="{{ request()->routeIs('admin.rewards.*') ? $active : $idle }}">
             <x-ui.icon name="gift" />
             Kelola Reward
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
-        <span class="{{ $soon }}" aria-disabled="true">
+        </a>
+        <a href="{{ route('admin.activity.index') }}" class="{{ request()->routeIs('admin.activity.*') ? $active : $idle }}">
             <x-ui.icon name="activity" />
             Log Aktivitas
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
+        </a>
     </div>
 @endif
 
