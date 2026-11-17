@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepositController;
 use App\Http\Controllers\GuideController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PartnerDirectoryController;
 use App\Http\Controllers\ProfileController;
@@ -28,6 +29,9 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::post('setoran', [DepositController::class, 'store'])->name('deposits.store');
     Route::get('setoran/{deposit}', [DepositController::class, 'show'])->name('deposits.show');
     Route::post('setoran/{deposit}/batal', [DepositController::class, 'cancel'])->name('deposits.cancel');
+
+    Route::get('riwayat', [HistoryController::class, 'index'])->name('history.index');
+    Route::get('riwayat/poin', [HistoryController::class, 'points'])->name('history.points');
 });
 
 Route::middleware('auth')->group(function () {

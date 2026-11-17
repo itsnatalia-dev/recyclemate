@@ -30,9 +30,10 @@ Fondasi (Fase 0–2) serta modul katalog, pencatatan sampah, dan setoran (Fase 3
 - Pembatalan setoran oleh warga selama belum diverifikasi; catatan sampah otomatis kembali menjadi draf
 - Verifikasi mitra: konfirmasi setoran, penjemputan, penolakan dengan alasan, serta input berat aktual per kategori (`/partner/setoran`)
 - Poin otomatis dari berat aktual × tarif yang dikunci saat pengajuan, dicatat di buku mutasi poin append-only dan ditambahkan ke saldo warga
+- Riwayat & dampak warga: ringkasan berat tersetor, poin, estimasi CO₂e, kontribusi per kategori, riwayat setoran dengan filter status, serta buku mutasi poin (`/riwayat`, `/riwayat/poin`)
 - Panel admin: kelola kategori & poin, mitra bank sampah, pengguna & peran, reward, serta log aktivitas baca-saja (`/admin`)
 
-Fitur berikutnya: riwayat & dampak warga, penukaran reward, dan notifikasi.
+Fitur berikutnya: penukaran reward dan notifikasi.
 
 ## Setup lokal
 
@@ -79,7 +80,7 @@ Semua akun memakai password `password`.
 
 Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, dan tiga reward contoh.
 
-Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi.
+Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi. Ringkasan dampak dan buku mutasi poin tersedia di `/riwayat` dan `/riwayat/poin`.
 
 Alur demo admin: masuk sebagai admin, buka `/admin` untuk melihat ringkasan platform. Dari sana kelola kategori & tarif poin, daftarkan lokasi mitra beserta kategori yang diterima, buat akun dan ubah peran, atur katalog reward, serta telusuri log aktivitas. Penghapusan data yang sudah dipakai setoran akan ditolak dan disarankan menonaktifkannya.
 

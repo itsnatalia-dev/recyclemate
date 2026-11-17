@@ -11,6 +11,7 @@
                 Catat sampah
             </x-ui.button>
             <x-ui.button href="{{ route('deposits.create') }}" variant="secondary">Ajukan setoran</x-ui.button>
+            <x-ui.button href="{{ route('history.index') }}" variant="secondary">Riwayat & dampak</x-ui.button>
         </x-slot>
     </x-ui.page-header>
 

@@ -24,6 +24,10 @@
             <x-ui.icon name="history" />
             Riwayat Setoran
         </a>
+        <a href="{{ route('history.index') }}" class="{{ request()->routeIs('history.*') ? $active : $idle }}">
+            <x-ui.icon name="chart" />
+            Riwayat & Dampak
+        </a>
         <span class="{{ $soon }}" aria-disabled="true">
             <x-ui.icon name="gift" />
             Poin & Reward

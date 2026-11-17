@@ -20,7 +20,7 @@
 
     <x-ui.page-header
         title="Setoran #{{ $deposit->id }}"
-        :description="$deposit->partner->location_name.' Â· '.$deposit->scheduled_at->translatedFormat('j F Y, H:i')"
+        :description="$deposit->partner->location_name.' · '.$deposit->scheduled_at->translatedFormat('j F Y, H:i')"
     >
         <x-slot name="actions">
             <a href="{{ route('deposits.index') }}" class="btn btn-secondary">Kembali ke setoran</a>
@@ -62,7 +62,7 @@
                                         @if ($item->actual_weight !== null)
                                             <span class="font-semibold text-ink-900">{{ number_format((float) $item->actual_weight, 2, ',', '.') }} kg</span>
                                         @else
-                                            <span class="text-ink-400">â€”</span>
+                                            <span class="text-ink-400">—</span>
                                         @endif
                                     </td>
                                     <td class="text-right">{{ number_format($item->points_per_kg, 0, ',', '.') }} poin/kg</td>
@@ -75,7 +75,7 @@
                                 <td class="px-4 py-3 text-sm font-semibold text-ink-900">Total</td>
                                 <td class="px-4 py-3 text-right text-sm font-semibold">{{ number_format((float) $deposit->total_estimated_weight, 2, ',', '.') }} kg</td>
                                 <td class="px-4 py-3 text-right text-sm font-semibold">
-                                    {{ $deposit->total_actual_weight !== null ? number_format((float) $deposit->total_actual_weight, 2, ',', '.').' kg' : 'â€”' }}
+                                    {{ $deposit->total_actual_weight !== null ? number_format((float) $deposit->total_actual_weight, 2, ',', '.').' kg' : '—' }}
                                 </td>
                                 <td class="px-4 py-3"></td>
                                 <td class="px-4 py-3 text-right text-sm font-bold text-brand-700">{{ number_format($deposit->total_points, 0, ',', '.') }}</td>
@@ -94,7 +94,7 @@
                                     <x-ui.category-chip :category="$wasteItem->category" />
                                     <span class="text-sm text-ink-600">
                                         {{ number_format((float) $wasteItem->estimated_weight, 2, ',', '.') }} kg
-                                        Â· {{ number_format($wasteItem->quantity, 0, ',', '.') }} item
+                                        · {{ number_format($wasteItem->quantity, 0, ',', '.') }} item
                                     </span>
                                 </div>
                                 <span class="text-xs text-ink-400">Dicatat {{ $wasteItem->created_at->translatedFormat('j M Y') }}</span>
