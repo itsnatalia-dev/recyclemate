@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-200: #a7f3d0;
+    --color-brand-300: #6ee7b7;
+    --color-brand-400: #34d399;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+    --color-brand-800: #065f46;
+    --color-brand-900: #064e3b;
+    --color-brand-950: #022c22;
+
+    --color-ink-50: #f8fafc;
+    --color-ink-100: #f1f5f9;
+    --color-ink-200: #e2e8f0;
+    --color-ink-300: #cbd5e1;
+    --color-ink-400: #94a3b8;
+    --color-ink-500: #64748b;
+    --color-ink-600: #475569;
+    --color-ink-700: #334155;
+    --color-ink-800: #1e293b;
+    --color-ink-900: #0f172a;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-ink-50 text-ink-800 antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .btn-primary {
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+    }
+
+    .btn-secondary {
+        @apply bg-white text-ink-700 ring-1 ring-ink-300 hover:bg-ink-50;
+    }
+
+    .btn-danger {
+        @apply bg-rose-600 text-white shadow-sm hover:bg-rose-700;
+    }
+
+    .btn-ghost {
+        @apply text-ink-600 hover:bg-ink-100 hover:text-ink-900;
+    }
+
+    .card {
+        @apply rounded-2xl border border-ink-200 bg-white shadow-sm;
+    }
+
+    .card-header {
+        @apply flex flex-wrap items-center justify-between gap-3 border-b border-ink-200 px-5 py-4;
+    }
+
+    .card-body {
+        @apply px-5 py-4;
+    }
+
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-ink-700;
+    }
+
+    .form-input {
+        @apply block w-full rounded-lg border-ink-300 text-base shadow-sm placeholder:text-ink-400 focus:border-brand-500 focus:ring-brand-500 sm:text-sm;
+    }
+
+    .form-error {
+        @apply mt-1.5 text-sm text-rose-600;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+
+    .badge-neutral {
+        @apply bg-ink-100 text-ink-700;
+    }
+
+    .badge-success {
+        @apply bg-emerald-100 text-emerald-800;
+    }
+
+    .badge-info {
+        @apply bg-sky-100 text-sky-800;
+    }
+
+    .badge-warning {
+        @apply bg-amber-100 text-amber-800;
+    }
+
+    .badge-danger {
+        @apply bg-rose-100 text-rose-800;
+    }
+
+    .sidebar-link {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-600 transition hover:bg-brand-50 hover:text-brand-700;
+    }
+
+    .sidebar-link-active {
+        @apply bg-brand-50 text-brand-700;
+    }
+
+    .table-base {
+        @apply w-full divide-y divide-ink-200 text-left text-sm;
+    }
+
+    .table-base thead th {
+        @apply whitespace-nowrap bg-ink-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-500;
+    }
+
+    .table-base tbody td {
+        @apply px-4 py-3 align-middle text-ink-700;
+    }
+
+    .table-base tbody tr {
+        @apply hover:bg-ink-50/70;
+    }
+}
