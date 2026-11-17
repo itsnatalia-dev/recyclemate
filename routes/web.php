@@ -5,8 +5,11 @@ use App\Http\Controllers\DepositController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PartnerDirectoryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RedemptionController;
+use App\Http\Controllers\RewardController;
 use App\Http\Controllers\WasteItemController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,12 +35,21 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::get('riwayat', [HistoryController::class, 'index'])->name('history.index');
     Route::get('riwayat/poin', [HistoryController::class, 'points'])->name('history.points');
+
+    Route::get('reward', [RewardController::class, 'index'])->name('rewards.index');
+    Route::get('reward/penukaran', [RedemptionController::class, 'index'])->name('redemptions.index');
+    Route::post('reward/{reward}/tukar', [RedemptionController::class, 'store'])->name('redemptions.store');
+    Route::post('reward/penukaran/{redemption}/batal', [RedemptionController::class, 'cancel'])->name('redemptions.cancel');
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/notifikasi', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifikasi/baca-semua', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::post('/notifikasi/{notification}/baca', [NotificationController::class, 'read'])->name('notifications.read');
 });
 
 Route::middleware(['auth', 'role:partner'])

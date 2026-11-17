@@ -28,11 +28,10 @@
             <x-ui.icon name="chart" />
             Riwayat & Dampak
         </a>
-        <span class="{{ $soon }}" aria-disabled="true">
+        <a href="{{ route('rewards.index') }}" class="{{ request()->routeIs('rewards.*') || request()->routeIs('redemptions.*') ? $active : $idle }}">
             <x-ui.icon name="gift" />
-            Poin & Reward
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
+            Reward & Poin
+        </a>
     </div>
 @endif
 
@@ -78,6 +77,10 @@
             <x-ui.icon name="gift" />
             Kelola Reward
         </a>
+        <a href="{{ route('admin.redemptions.index') }}" class="{{ request()->routeIs('admin.redemptions.*') ? $active : $idle }}">
+            <x-ui.icon name="check" />
+            Penukaran Reward
+        </a>
         <a href="{{ route('admin.activity.index') }}" class="{{ request()->routeIs('admin.activity.*') ? $active : $idle }}">
             <x-ui.icon name="activity" />
             Log Aktivitas
@@ -87,6 +90,10 @@
 
 <div class="space-y-1">
     <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-ink-400">Akun</p>
+    <a href="{{ route('notifications.index') }}" class="{{ request()->routeIs('notifications.*') ? $active : $idle }}">
+        <x-ui.icon name="bell" />
+        Notifikasi
+    </a>
     <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? $active : $idle }}">
         <x-ui.icon name="user" />
         Profil & Keamanan

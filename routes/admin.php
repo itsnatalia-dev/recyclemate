@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PartnerController;
+use App\Http\Controllers\Admin\RedemptionController;
 use App\Http\Controllers\Admin\RewardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WasteCategoryController;
@@ -29,5 +30,9 @@ Route::resource('reward', RewardController::class)
     ->parameters(['reward' => 'reward'])
     ->names('rewards')
     ->except(['show']);
+
+Route::get('penukaran', [RedemptionController::class, 'index'])->name('redemptions.index');
+Route::post('penukaran/{redemption}/penuhi', [RedemptionController::class, 'fulfill'])->name('redemptions.fulfill');
+Route::post('penukaran/{redemption}/batalkan', [RedemptionController::class, 'cancel'])->name('redemptions.cancel');
 
 Route::get('aktivitas', [ActivityLogController::class, 'index'])->name('activity.index');

@@ -72,6 +72,70 @@
                         <p class="hidden text-xs text-ink-400 sm:block">{{ now()->translatedFormat('l, j F Y') }}</p>
                     </div>
 
+                    @php
+                        $headerNotifications = Auth::user()->notifications()->latest()->limit(5)->get();
+                        $headerUnreadCount = Auth::user()->unreadNotifications()->count();
+                    @endphp
+
+                    <div x-data="{ open: false }" class="relative">
+                        <button
+                            type="button"
+                            @click="open = !open"
+                            class="relative rounded-lg p-2 text-ink-500 hover:bg-ink-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                            :aria-expanded="open"
+                            aria-label="Notifikasi"
+                        >
+                            <x-ui.icon name="bell" class="h-5 w-5" />
+                            @if ($headerUnreadCount > 0)
+                                <span class="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
+                                    {{ $headerUnreadCount > 9 ? '9+' : $headerUnreadCount }}
+                                </span>
+                            @endif
+                        </button>
+
+                        <div
+                            x-cloak
+                            x-show="open"
+                            @click.outside="open = false"
+                            class="fixed inset-x-4 top-16 z-30 overflow-hidden rounded-xl border border-ink-200 bg-white shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80"
+                        >
+                            <div class="flex items-center justify-between border-b border-ink-100 px-4 py-2.5">
+                                <p class="text-sm font-semibold text-ink-900">Notifikasi</p>
+                                @if ($headerUnreadCount > 0)
+                                    <form method="POST" action="{{ route('notifications.read-all') }}">
+                                        @csrf
+                                        <button type="submit" class="text-xs font-semibold text-brand-700 hover:underline">Tandai semua</button>
+                                    </form>
+                                @endif
+                            </div>
+
+                            <div class="max-h-96 overflow-y-auto">
+                                @forelse ($headerNotifications as $notification)
+                                    <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
+                                        @csrf
+                                        <button
+                                            type="submit"
+                                            class="flex w-full items-start gap-2.5 px-4 py-3 text-left transition hover:bg-ink-50 {{ $notification->read_at === null ? 'bg-brand-50/40' : '' }}"
+                                        >
+                                            <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full {{ $notification->read_at === null ? 'bg-brand-500' : 'bg-ink-200' }}"></span>
+                                            <span class="min-w-0">
+                                                <span class="block truncate text-sm font-semibold text-ink-900">{{ $notification->data['title'] ?? 'Notifikasi' }}</span>
+                                                <span class="mt-0.5 block text-xs text-ink-500">{{ Str::limit($notification->data['message'] ?? '', 70) }}</span>
+                                                <span class="mt-0.5 block text-[11px] text-ink-400">{{ $notification->created_at?->diffForHumans() }}</span>
+                                            </span>
+                                        </button>
+                                    </form>
+                                @empty
+                                    <p class="px-4 py-6 text-center text-sm text-ink-500">Belum ada notifikasi.</p>
+                                @endforelse
+                            </div>
+
+                            <a href="{{ route('notifications.index') }}" class="block border-t border-ink-100 px-4 py-2.5 text-center text-sm font-semibold text-brand-700 hover:bg-ink-50">
+                                Lihat semua notifikasi
+                            </a>
+                        </div>
+                    </div>
+
                     <div x-data="{ open: false }" class="relative">
                         <button type="button" @click="open = !open" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-ink-600 hover:bg-ink-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" :aria-expanded="open" aria-haspopup="true">
                             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink-200 text-xs font-semibold text-ink-700">

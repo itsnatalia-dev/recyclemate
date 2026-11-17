@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\DepositStatus;
+use App\Enums\RedemptionStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Deposit;
 use App\Models\Partner;
+use App\Models\Redemption;
 use App\Models\User;
 use App\Models\WasteCategory;
 use Illuminate\Http\Request;
@@ -32,6 +34,7 @@ class DashboardController extends Controller
             'depositCount' => Deposit::query()->count(),
             'totalWeight' => (clone $verifiedDeposits)->sum('total_actual_weight'),
             'totalPoints' => (clone $verifiedDeposits)->sum('total_points'),
+            'pendingRedemptions' => Redemption::query()->where('status', RedemptionStatus::Pending)->count(),
             'recentDeposits' => Deposit::query()
                 ->with(['user', 'partner'])
                 ->latest()

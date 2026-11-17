@@ -38,6 +38,9 @@ class ActivityLogController extends Controller
         'reward.created' => 'Reward dibuat',
         'reward.updated' => 'Reward diperbarui',
         'reward.deleted' => 'Reward dihapus',
+        'redemption.created' => 'Penukaran reward diajukan',
+        'redemption.fulfilled' => 'Penukaran reward dipenuhi',
+        'redemption.cancelled' => 'Penukaran reward dibatalkan',
         'user.created' => 'Akun dibuat',
         'user.role_changed' => 'Peran akun diubah',
     ];

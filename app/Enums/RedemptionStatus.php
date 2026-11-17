@@ -16,4 +16,18 @@ enum RedemptionStatus: string
             self::Cancelled => 'Dibatalkan',
         };
     }
+
+    public function badge(): string
+    {
+        return match ($this) {
+            self::Pending => 'badge-warning',
+            self::Fulfilled => 'badge-success',
+            self::Cancelled => 'badge-neutral',
+        };
+    }
+
+    public function isPending(): bool
+    {
+        return $this === self::Pending;
+    }
 }

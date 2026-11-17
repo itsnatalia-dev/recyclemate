@@ -31,9 +31,11 @@ Fondasi (Fase 0–2) serta modul katalog, pencatatan sampah, dan setoran (Fase 3
 - Verifikasi mitra: konfirmasi setoran, penjemputan, penolakan dengan alasan, serta input berat aktual per kategori (`/partner/setoran`)
 - Poin otomatis dari berat aktual × tarif yang dikunci saat pengajuan, dicatat di buku mutasi poin append-only dan ditambahkan ke saldo warga
 - Riwayat & dampak warga: ringkasan berat tersetor, poin, estimasi CO₂e, kontribusi per kategori, riwayat setoran dengan filter status, serta buku mutasi poin (`/riwayat`, `/riwayat/poin`)
-- Panel admin: kelola kategori & poin, mitra bank sampah, pengguna & peran, reward, serta log aktivitas baca-saja (`/admin`)
+- Penukaran reward warga: katalog reward, pemotongan poin otomatis, reservasi stok, pembatalan dengan pengembalian poin, dan riwayat penukaran (`/reward`, `/reward/penukaran`)
+- Notifikasi dalam aplikasi: lonceng notifikasi di header, halaman notifikasi, dan tanda sudah dibaca untuk pembaruan setoran serta penukaran reward (`/notifikasi`)
+- Panel admin: kelola kategori & poin, mitra bank sampah, pengguna & peran, reward, antrean penukaran reward (penuhi/batalkan), serta log aktivitas baca-saja (`/admin`)
 
-Fitur berikutnya: penukaran reward dan notifikasi.
+Seluruh modul PRD (Fase 0–6) sudah tersedia.
 
 ## Setup lokal
 
@@ -78,9 +80,11 @@ Semua akun memakai password `password`.
 | Mitra | `mitra@recyclemate.test` | `/partner` |
 | Warga | `warga@recyclemate.test` | `/dashboard` |
 
-Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, dan tiga reward contoh.
+Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, tiga reward contoh, dan satu setoran selesai untuk warga demo (520 poin) agar katalog reward dan halaman dampak bisa langsung dicoba.
 
 Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi. Ringkasan dampak dan buku mutasi poin tersedia di `/riwayat` dan `/riwayat/poin`.
+
+Alur demo reward: sebagai warga, buka `/reward` untuk menukar poin (stok berkurang dan poin terpotong). Penukaran bisa dibatalkan selama masih menunggu di `/reward/penukaran`. Masuk sebagai admin untuk memproses antrean di `/admin/penukaran`; warga menerima notifikasi di lonceng header atau `/notifikasi`.
 
 Alur demo admin: masuk sebagai admin, buka `/admin` untuk melihat ringkasan platform. Dari sana kelola kategori & tarif poin, daftarkan lokasi mitra beserta kategori yang diterima, buat akun dan ubah peran, atur katalog reward, serta telusuri log aktivitas. Penghapusan data yang sudah dipakai setoran akan ditolak dan disarankan menonaktifkannya.
 

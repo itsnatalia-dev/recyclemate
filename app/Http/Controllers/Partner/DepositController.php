@@ -8,6 +8,7 @@ use App\Http\Requests\RejectDepositRequest;
 use App\Http\Requests\VerifyDepositRequest;
 use App\Models\ActivityLog;
 use App\Models\Deposit;
+use App\Notifications\InAppNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -106,6 +107,13 @@ class DepositController extends Controller
 
         ActivityLog::record('deposit.confirmed', $deposit, [], $request->user());
 
+        $this->notifyResident(
+            $deposit,
+            'Setoran dikonfirmasi',
+            "Setoran #{$deposit->id} di {$deposit->partner->location_name} dikonfirmasi untuk ".$deposit->scheduled_at->translatedFormat('j M Y, H:i').'.',
+            'confirmed',
+        );
+
         return redirect()
             ->route('partner.deposits.show', $deposit)
             ->with('status', 'Setoran dikonfirmasi. Warga akan melihat jadwal yang disetujui.');
@@ -122,6 +130,13 @@ class DepositController extends Controller
 
         ActivityLog::record('deposit.pickup_started', $deposit, [], $request->user());
 
+        $this->notifyResident(
+            $deposit,
+            'Sampah sedang dijemput',
+            "Mitra sedang menuju lokasimu untuk setoran #{$deposit->id}.",
+            'picking_up',
+        );
+
         return redirect()
             ->route('partner.deposits.show', $deposit)
             ->with('status', 'Penjemputan ditandai sedang berlangsung.');
@@ -137,6 +152,13 @@ class DepositController extends Controller
         ActivityLog::record('deposit.rejected', $deposit, [
             'reason' => $request->validated('rejection_reason'),
         ], $request->user());
+
+        $this->notifyResident(
+            $deposit,
+            'Setoran ditolak',
+            "Setoran #{$deposit->id} ditolak. Alasan: {$request->validated('rejection_reason')}. Catatan sampah kembali menjadi draf.",
+            'rejected',
+        );
 
         return redirect()
             ->route('partner.deposits.show', $deposit)
@@ -155,6 +177,13 @@ class DepositController extends Controller
             'total_points' => $deposit->total_points,
         ], $request->user());
 
+        $this->notifyResident(
+            $deposit,
+            'Setoran diverifikasi',
+            "Setoran #{$deposit->id} diverifikasi. ".number_format($deposit->total_points, 0, ',', '.').' poin sudah masuk ke saldo.',
+            'verified',
+        );
+
         return redirect()
             ->route('partner.deposits.show', $deposit)
             ->with('status', 'Setoran diverifikasi. '.number_format($deposit->total_points, 0, ',', '.').' poin otomatis ditambahkan ke saldo warga.');
@@ -171,8 +200,28 @@ class DepositController extends Controller
 
         ActivityLog::record('deposit.completed', $deposit, [], $request->user());
 
+        $this->notifyResident(
+            $deposit,
+            'Setoran selesai',
+            "Setoran #{$deposit->id} selesai diproses. Terima kasih sudah memilah sampahmu!",
+            'completed',
+        );
+
         return redirect()
             ->route('partner.deposits.show', $deposit)
             ->with('status', 'Setoran selesai.');
+    }
+
+    /**
+     * Send an in-app status update to the resident who owns the deposit.
+     */
+    private function notifyResident(Deposit $deposit, string $title, string $message, string $status): void
+    {
+        $deposit->user->notify(new InAppNotification(
+            title: $title,
+            message: $message,
+            url: route('deposits.show', $deposit),
+            status: $status,
+        ));
     }
 }

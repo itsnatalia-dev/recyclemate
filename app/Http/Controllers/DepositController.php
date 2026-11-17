@@ -10,6 +10,7 @@ use App\Models\Deposit;
 use App\Models\DepositItem;
 use App\Models\Partner;
 use App\Models\WasteItem;
+use App\Notifications\InAppNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -137,6 +138,13 @@ class DepositController extends Controller
                 'waste_item_count' => $items->count(),
             ], $user);
 
+            $partner->user?->notify(new InAppNotification(
+                title: 'Setoran baru',
+                message: "{$user->name} mengajukan setoran #{$deposit->id} untuk ".$deposit->scheduled_at->translatedFormat('j M Y, H:i').'.',
+                url: route('partner.deposits.show', $deposit),
+                status: 'submitted',
+            ));
+
             return $deposit;
         });
 
@@ -173,6 +181,13 @@ class DepositController extends Controller
         ActivityLog::record('deposit.cancelled', $deposit, [
             'previous_status' => $previousStatus->value,
         ], $request->user());
+
+        $deposit->partner->user?->notify(new InAppNotification(
+            title: 'Setoran dibatalkan',
+            message: "Setoran #{$deposit->id} dibatalkan oleh warga. Catatan sampah dikembalikan ke draf.",
+            url: route('partner.deposits.show', $deposit),
+            status: 'cancelled',
+        ));
 
         return redirect()
             ->route('deposits.show', $deposit)
