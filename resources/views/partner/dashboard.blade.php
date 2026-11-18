@@ -6,6 +6,10 @@
         description="Pantau setoran masuk dan jadwal operasional lokasimu."
     >
         <x-slot name="actions">
+            <x-ui.button href="{{ route('partner.recap.index') }}" variant="secondary">
+                <x-ui.icon name="chart" class="h-4 w-4" />
+                Rekap sampah
+            </x-ui.button>
             <x-ui.button href="{{ route('partner.deposits.index') }}">
                 <x-ui.icon name="truck" class="h-4 w-4" />
                 Setoran masuk

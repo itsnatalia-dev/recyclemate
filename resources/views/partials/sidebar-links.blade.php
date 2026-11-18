@@ -2,7 +2,6 @@
     $user = Auth::user();
     $active = 'sidebar-link sidebar-link-active';
     $idle = 'sidebar-link';
-    $soon = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-400';
 @endphp
 
 @if ($user->isUser())
@@ -46,11 +45,10 @@
             <x-ui.icon name="truck" />
             Setoran & Verifikasi
         </a>
-        <span class="{{ $soon }}" aria-disabled="true">
+        <a href="{{ route('partner.recap.index') }}" class="{{ request()->routeIs('partner.recap.*') ? $active : $idle }}">
             <x-ui.icon name="chart" />
             Rekap Sampah
-            <span class="ml-auto badge badge-neutral">Segera</span>
-        </span>
+        </a>
     </div>
 @endif
 

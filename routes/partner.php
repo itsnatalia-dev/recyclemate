@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\Partner\DashboardController;
 use App\Http\Controllers\Partner\DepositController;
+use App\Http\Controllers\Partner\RecapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
+
+Route::get('rekap', RecapController::class)->name('recap.index');
 
 Route::get('setoran', [DepositController::class, 'index'])->name('deposits.index');
 Route::get('setoran/{deposit}', [DepositController::class, 'show'])->name('deposits.show');

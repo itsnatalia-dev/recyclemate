@@ -29,6 +29,7 @@ Fondasi (Fase 0–2) serta modul katalog, pencatatan sampah, dan setoran (Fase 3
 - Pengajuan setoran warga: pilih draf catatan (digabung per kategori), mitra, metode antar sendiri/dijemput, dan jadwal (`/setoran`)
 - Pembatalan setoran oleh warga selama belum diverifikasi; catatan sampah otomatis kembali menjadi draf
 - Verifikasi mitra: konfirmasi setoran, penjemputan, penolakan dengan alasan, serta input berat aktual per kategori (`/partner/setoran`)
+- Rekap sampah mitra: ringkasan berat aktual, poin, kategori, tren 6 bulan, dan daftar setoran terverifikasi dengan filter periode (`/partner/rekap`)
 - Poin otomatis dari berat aktual × tarif yang dikunci saat pengajuan, dicatat di buku mutasi poin append-only dan ditambahkan ke saldo warga
 - Riwayat & dampak warga: ringkasan berat tersetor, poin, estimasi CO₂e, kontribusi per kategori, riwayat setoran dengan filter status, serta buku mutasi poin (`/riwayat`, `/riwayat/poin`)
 - Penukaran reward warga: katalog reward, pemotongan poin otomatis, reservasi stok, pembatalan dengan pengembalian poin, dan riwayat penukaran (`/reward`, `/reward/penukaran`)
