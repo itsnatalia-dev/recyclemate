@@ -11,6 +11,10 @@
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    @if ($errors->has('credentials'))
+        <x-ui.alert type="danger" class="mb-5">{{ $errors->first('credentials') }}</x-ui.alert>
+    @endif
+
     <form method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
 

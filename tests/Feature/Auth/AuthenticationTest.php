@@ -34,10 +34,31 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post('/login', [
+        $response = $this->from('/login')->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
+
+        $response->assertRedirect('/login');
+        $response->assertSessionHasErrors([
+            'credentials' => 'Mohon Maaf Email/Password anda salah',
+        ]);
+
+        $this->assertGuest();
+    }
+
+    public function test_failed_login_displays_the_credentials_alert(): void
+    {
+        $user = User::factory()->create();
+
+        $this->from('/login')
+            ->followingRedirects()
+            ->post('/login', [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ])
+            ->assertOk()
+            ->assertSee('Mohon Maaf Email/Password anda salah');
 
         $this->assertGuest();
     }
