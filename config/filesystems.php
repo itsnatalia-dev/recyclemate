@@ -40,7 +40,11 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // Shared hosting tanpa dukungan symlink (mis. InfinityFree) dapat
+            // menyimpan berkas publik langsung di public/storage.
+            'root' => env('FILESYSTEM_PUBLIC_DIRECT', false)
+                ? public_path('storage')
+                : storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
