@@ -13,7 +13,6 @@ use App\Models\Reward;
 use App\Models\User;
 use App\Models\WasteCategory;
 use App\Models\WasteItem;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
@@ -592,14 +591,12 @@ class AdminPanelTest extends TestCase
         $this->assertDatabaseMissing('rewards', ['id' => $reward->id]);
     }
 
-    public function test_admin_management_pages_render_with_seeded_data(): void
+    public function test_admin_management_pages_render(): void
     {
-        $this->seed(DatabaseSeeder::class);
-
-        $admin = User::query()->where('email', 'pele@test')->firstOrFail();
-        $category = WasteCategory::query()->firstOrFail();
-        $partner = Partner::query()->firstOrFail();
-        $reward = Reward::query()->firstOrFail();
+        $admin = $this->admin();
+        $category = $this->category();
+        $partner = Partner::factory()->create();
+        $reward = Reward::factory()->create();
 
         $this->actingAs($admin)->get(route('admin.categories.index'))->assertOk()->assertSee('Daftar kategori');
         $this->actingAs($admin)->get(route('admin.categories.create'))->assertOk()->assertSee('Tambah kategori');

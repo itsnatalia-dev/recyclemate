@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Partner;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
+use App\Models\WasteCategory;
+use Database\Seeders\WasteCategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,12 +17,12 @@ class PortalDashboardTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(WasteCategorySeeder::class);
     }
 
-    public function test_resident_dashboard_renders_for_a_seeded_resident(): void
+    public function test_resident_dashboard_renders_for_a_resident(): void
     {
-        $user = User::query()->where('email', 'warga@recyclemate.test')->firstOrFail();
+        $user = User::factory()->create();
 
         $this->actingAs($user)
             ->get('/dashboard')
@@ -31,9 +33,16 @@ class PortalDashboardTest extends TestCase
 
     public function test_partner_dashboard_renders_with_location_details(): void
     {
-        $partner = User::query()->where('email', 'mitra@recyclemate.test')->firstOrFail();
+        $partnerUser = User::factory()->partner()->create();
 
-        $this->actingAs($partner)
+        $partner = Partner::factory()->create([
+            'user_id' => $partnerUser->id,
+            'location_name' => 'Bank Sampah RecycleMate',
+        ]);
+
+        $partner->wasteCategories()->attach(WasteCategory::query()->limit(2)->pluck('id'));
+
+        $this->actingAs($partnerUser)
             ->get('/partner')
             ->assertOk()
             ->assertSee('Bank Sampah RecycleMate')
@@ -42,7 +51,7 @@ class PortalDashboardTest extends TestCase
 
     public function test_admin_dashboard_renders_platform_statistics(): void
     {
-        $admin = User::query()->where('email', 'pele@test')->firstOrFail();
+        $admin = User::factory()->admin()->create();
 
         $this->actingAs($admin)
             ->get('/admin')
@@ -53,9 +62,13 @@ class PortalDashboardTest extends TestCase
 
     public function test_profile_page_renders_for_every_role(): void
     {
-        foreach (['pele@test', 'mitra@recyclemate.test', 'warga@recyclemate.test'] as $email) {
-            $user = User::query()->where('email', $email)->firstOrFail();
+        $users = [
+            User::factory()->admin()->create(),
+            User::factory()->partner()->create(),
+            User::factory()->create(),
+        ];
 
+        foreach ($users as $user) {
             $this->actingAs($user)
                 ->get('/profile')
                 ->assertOk()

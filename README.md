@@ -73,7 +73,7 @@ Seluruh modul PRD (Fase 0–6) sudah tersedia.
 
 ## Checklist produksi
 
-Seeder demo (akun contoh, mitra contoh, reward contoh, dan setoran dummy) hanya berjalan saat `APP_ENV` bukan `production`. Di produksi `DatabaseSeeder` hanya mengisi katalog kategori sampah.
+Seeder demo (akun contoh, mitra contoh, reward contoh, dan setoran dummy) sudah dihapus. `DatabaseSeeder` hanya mengisi katalog kategori sampah; tidak ada akun atau data contoh yang dibuat di lingkungan mana pun.
 
 1. Siapkan `.env` produksi:
    - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-anda`
@@ -107,7 +107,7 @@ Seeder demo (akun contoh, mitra contoh, reward contoh, dan setoran dummy) hanya 
    php artisan recyclemate:create-admin --name="Admin" --email="admin@domain-anda" --password="kata-sandi-kuat"
    ```
 
-5. Jangan menjalankan `migrate:fresh` atau seed data demo di produksi.
+5. Jangan menjalankan `migrate:fresh` di server produksi.
 
 ### Catatan keamanan
 
@@ -115,23 +115,22 @@ Seeder demo (akun contoh, mitra contoh, reward contoh, dan setoran dummy) hanya 
 - Content Security Policy belum diterapkan karena UI memakai Alpine.js dan beberapa skrip inline. Tambahkan CSP berbasis nonce setelah skrip inline dihapus.
 - Registrasi, reset password, dan konfirmasi password dibatasi 6 percobaan per menit per IP.
 
-## Akun demo
+## Mulai menggunakan
 
-Hanya tersedia pada lingkungan non-produksi (`APP_ENV` lokal atau testing). Semua akun memakai password `password`.
+Database hasil seed hanya berisi katalog kategori sampah. Setelah setup:
 
-| Peran | Email | Halaman awal |
-|---|---|---|
-| Admin | `pele@test` | `/admin` |
-| Mitra | `mitra@recyclemate.test` | `/partner` |
-| Warga | `warga@recyclemate.test` | `/dashboard` |
+1. Buat akun admin pertama:
 
-Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, tiga reward contoh, dan satu setoran selesai untuk warga demo (520 poin) agar katalog reward dan halaman dampak bisa langsung dicoba. Sepuluh setoran dummy (durasi verifikasi 3–78 jam) juga disiapkan agar grafik perbandingan berat dan box plot durasi di dashboard admin langsung terisi.
+   ```sh
+   php artisan recyclemate:create-admin
+   ```
 
-Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi. Ringkasan dampak dan buku mutasi poin tersedia di `/riwayat` dan `/riwayat/poin`.
+2. Masuk sebagai admin, lalu daftarkan akun mitra di `/admin/pengguna`, hubungkan lokasi bank sampah beserta kategori yang diterima di `/admin/mitra`, dan atur katalog reward di `/admin/reward`.
+3. Warga mendaftar sendiri melalui `/register`.
 
-Alur demo reward: sebagai warga, buka `/reward` untuk menukar poin (stok berkurang dan poin terpotong). Penukaran bisa dibatalkan selama masih menunggu di `/reward/penukaran`. Masuk sebagai admin untuk memproses antrean di `/admin/penukaran`; warga menerima notifikasi di lonceng header atau `/notifikasi`.
+Alur setoran: warga mencatat sampah di `/sampah-saya`, mengajukan di `/setoran`, lalu mitra mengonfirmasi dan memverifikasi berat aktual di `/partner/setoran`. Poin otomatis masuk setelah verifikasi dan riwayatnya tersedia di `/riwayat` serta `/riwayat/poin`.
 
-Alur demo admin: masuk sebagai admin, buka `/admin` untuk melihat ringkasan platform. Dari sana kelola kategori & tarif poin, daftarkan lokasi mitra beserta kategori yang diterima, buat akun dan ubah peran, atur katalog reward, serta telusuri log aktivitas. Penghapusan data yang sudah dipakai setoran akan ditolak dan disarankan menonaktifkannya.
+Alur reward: warga menukar poin di `/reward`; penukaran bisa dibatalkan selama masih menunggu di `/reward/penukaran`. Admin memproses antrean di `/admin/penukaran` dan warga menerima notifikasi di lonceng header atau `/notifikasi`.
 
 ## Pengujian
 
@@ -150,6 +149,6 @@ Tes berjalan pada SQLite in-memory sesuai `phpunit.xml`, sementara aplikasi loka
 - `app/Http/Middleware/SecurityHeaders.php` — header keamanan untuk semua respons web
 - `app/Console/Commands/CreateAdminCommand.php` — pembuatan akun admin pertama di produksi
 - `database/migrations` — skema lengkap
-- `database/seeders` — kategori sampah (selalu) serta data demo (non-produksi)
+- `database/seeders` — katalog kategori sampah (tanpa data demo)
 - `resources/views/layouts` — layout publik, autentikasi, dan area aplikasi
 - `resources/views/components/ui` — komponen antarmuka (tombol, kartu, badge, alert, dll.)
