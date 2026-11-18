@@ -24,6 +24,7 @@
 /public/storage
 /storage/*.key
 /recyclemate-infinityfree.zip
+/recyclemate-htdocs.zip
 /storage/pail
 /vendor
 _ide_helper.php
