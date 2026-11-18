@@ -46,11 +46,11 @@ class PointLedger extends Model
     protected static function booted(): void
     {
         static::updating(function (): never {
-            throw new LogicException('Point ledger entries are append-only and cannot be updated.');
+            throw new LogicException('Catatan poin bersifat hanya-tambah dan tidak dapat diubah.');
         });
 
         static::deleting(function (): never {
-            throw new LogicException('Point ledger entries are append-only and cannot be deleted.');
+            throw new LogicException('Catatan poin bersifat hanya-tambah dan tidak dapat dihapus.');
         });
     }
 
