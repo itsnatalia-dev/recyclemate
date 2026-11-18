@@ -29,6 +29,7 @@ use LogicException;
     'total_points',
     'rejection_reason',
     'cancelled_at',
+    'verified_at',
 ])]
 class Deposit extends Model
 {
@@ -47,6 +48,7 @@ class Deposit extends Model
             'status' => DepositStatus::class,
             'scheduled_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'verified_at' => 'datetime',
             'total_estimated_weight' => 'decimal:2',
             'total_actual_weight' => 'decimal:2',
             'total_points' => 'integer',
@@ -237,6 +239,7 @@ class Deposit extends Model
                 'status' => DepositStatus::Verified,
                 'total_actual_weight' => round($totalWeight, 2),
                 'total_points' => $totalPoints,
+                'verified_at' => now(),
             ])->save();
         });
 

@@ -15,6 +15,7 @@ use App\Models\WasteCategory;
 use App\Models\WasteItem;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -111,7 +112,141 @@ class AdminPanelTest extends TestCase
             ->assertSee(route('admin.users.index'), false)
             ->assertSee(route('admin.rewards.index'), false)
             ->assertSee(route('admin.activity.index'), false)
+            ->assertSee('Belum ada data perbandingan')
+            ->assertSee('Belum ada setoran terverifikasi')
             ->assertDontSee('fase berikutnya');
+    }
+
+    public function test_admin_dashboard_compares_estimated_and_actual_weight(): void
+    {
+        $resident = User::factory()->create(['name' => 'Warga Timbang']);
+
+        Deposit::factory()->verified()->create([
+            'user_id' => $resident->id,
+            'total_estimated_weight' => 10,
+            'total_actual_weight' => 9,
+        ]);
+
+        Deposit::factory()->create([
+            'user_id' => $resident->id,
+            'status' => DepositStatus::Completed,
+            'total_estimated_weight' => 5,
+            'total_actual_weight' => 5,
+        ]);
+
+        Deposit::factory()->create([
+            'user_id' => $resident->id,
+            'status' => DepositStatus::Submitted,
+            'total_estimated_weight' => 100,
+            'total_actual_weight' => null,
+        ]);
+
+        $response = $this->actingAs($this->admin())->get(route('admin.dashboard'));
+
+        $response
+            ->assertOk()
+            ->assertSee('Estimasi vs berat aktual')
+            ->assertSee('Warga Timbang')
+            ->assertSee('15,00')
+            ->assertSee('14,00')
+            ->assertSee('-1,00')
+            ->assertSee('93,3%')
+            ->assertSee('Setoran #');
+
+        $response->assertViewHas('totalEstimatedWeight', 15.0);
+        $response->assertViewHas('totalActualWeight', 14.0);
+        $response->assertViewHas('weightVariance', -1.0);
+        $response->assertViewHas('weightAccuracy', 93.3);
+        $response->assertViewHas('chartMaxWeight', 10.0);
+
+        $comparison = $response->viewData('weightComparison');
+
+        $this->assertCount(2, $comparison);
+        $this->assertFalse($comparison->contains(
+            fn (Deposit $deposit): bool => (float) $deposit->total_estimated_weight === 100.0,
+        ));
+    }
+
+    public function test_admin_dashboard_shows_duration_box_plot_for_the_last_week(): void
+    {
+        $resident = User::factory()->create();
+        $verifiedAt = now()->subDay();
+
+        foreach ([4, 8, 12, 30] as $hours) {
+            $this->depositVerifiedHoursAgo($resident, (float) $hours, $verifiedAt);
+        }
+
+        // Verified more than a week ago and unfinished deposits are ignored.
+        $this->depositVerifiedHoursAgo($resident, 2, now()->subDays(8));
+
+        Deposit::factory()->create([
+            'user_id' => $resident->id,
+            'status' => DepositStatus::Submitted,
+            'verified_at' => null,
+        ]);
+
+        $response = $this->actingAs($this->admin())->get(route('admin.dashboard'));
+
+        $response
+            ->assertOk()
+            ->assertSee('Durasi penyelesaian setoran')
+            ->assertSee('Median durasi')
+            ->assertSee('10,0 jam')
+            ->assertDontSee('Belum ada setoran terverifikasi');
+
+        $stats = $response->viewData('durationStats');
+
+        $this->assertSame(4, $stats['count']);
+        $this->assertSame(4.0, $stats['min']);
+        $this->assertSame(7.0, $stats['q1']);
+        $this->assertSame(10.0, $stats['median']);
+        $this->assertSame(16.5, $stats['q3']);
+        $this->assertSame(4.0, $stats['whiskerLow']);
+        $this->assertSame(30.0, $stats['whiskerHigh']);
+        $this->assertSame([], $stats['outliers']);
+        $this->assertSame(12.0, (float) $response->viewData('durationAxisStep'));
+        $this->assertSame(48.0, (float) $response->viewData('durationAxisMax'));
+    }
+
+    public function test_duration_box_plot_flags_outliers_outside_the_whiskers(): void
+    {
+        $resident = User::factory()->create();
+        $verifiedAt = now()->subDay();
+
+        foreach ([2, 4, 6, 72] as $hours) {
+            $this->depositVerifiedHoursAgo($resident, (float) $hours, $verifiedAt);
+        }
+
+        $response = $this->actingAs($this->admin())->get(route('admin.dashboard'));
+
+        $response
+            ->assertOk()
+            ->assertSee('Outlier')
+            ->assertSee('Outlier: 72,0 jam');
+
+        $stats = $response->viewData('durationStats');
+
+        $this->assertSame(6.0, $stats['whiskerHigh']);
+        $this->assertSame([72.0], $stats['outliers']);
+        $this->assertSame(24.0, (float) $response->viewData('durationAxisStep'));
+        $this->assertSame(96.0, (float) $response->viewData('durationAxisMax'));
+    }
+
+    /**
+     * Create a verified deposit whose verification happened at a fixed time.
+     */
+    private function depositVerifiedHoursAgo(User $resident, float $hours, Carbon $verifiedAt): Deposit
+    {
+        $deposit = Deposit::factory()->verified()->create([
+            'user_id' => $resident->id,
+        ]);
+
+        $deposit->forceFill([
+            'created_at' => $verifiedAt->copy()->subMinutes((int) round($hours * 60)),
+            'verified_at' => $verifiedAt,
+        ])->save(['timestamps' => false]);
+
+        return $deposit->refresh();
     }
 
     public function test_admin_can_create_a_category_with_an_automatic_slug(): void

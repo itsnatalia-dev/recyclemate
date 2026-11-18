@@ -80,7 +80,7 @@ Semua akun memakai password `password`.
 | Mitra | `mitra@recyclemate.test` | `/partner` |
 | Warga | `warga@recyclemate.test` | `/dashboard` |
 
-Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, tiga reward contoh, dan satu setoran selesai untuk warga demo (520 poin) agar katalog reward dan halaman dampak bisa langsung dicoba.
+Data seed mencakup 8 kategori sampah (6 kategori berpoin), satu mitra bank sampah, tiga reward contoh, dan satu setoran selesai untuk warga demo (520 poin) agar katalog reward dan halaman dampak bisa langsung dicoba. Sepuluh setoran dummy (durasi verifikasi 3–78 jam) juga disiapkan agar grafik perbandingan berat dan box plot durasi di dashboard admin langsung terisi.
 
 Alur demo setoran: masuk sebagai warga, catat sampah di `/sampah-saya`, ajukan di `/setoran`, lalu masuk sebagai mitra untuk konfirmasi dan verifikasi di `/partner/setoran`. Saldo poin warga langsung bertambah setelah verifikasi. Ringkasan dampak dan buku mutasi poin tersedia di `/riwayat` dan `/riwayat/poin`.
 

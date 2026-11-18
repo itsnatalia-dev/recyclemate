@@ -52,7 +52,13 @@ class DemoDepositSeeder extends Seeder
             'total_estimated_weight' => $totalWeight,
             'total_actual_weight' => $totalWeight,
             'total_points' => $totalPoints,
+            'verified_at' => now()->subDays(2),
         ]);
+
+        $deposit->forceFill([
+            'created_at' => now()->subDays(3),
+            'updated_at' => now()->subDays(2),
+        ])->save(['timestamps' => false]);
 
         foreach ($items as $item) {
             DepositItem::query()->create([

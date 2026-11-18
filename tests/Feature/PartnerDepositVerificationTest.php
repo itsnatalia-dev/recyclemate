@@ -195,6 +195,7 @@ class PartnerDepositVerificationTest extends TestCase
         $deposit->refresh();
 
         $this->assertSame(DepositStatus::Verified, $deposit->status);
+        $this->assertNotNull($deposit->verified_at);
         $this->assertSame('3.75', $deposit->total_actual_weight);
         $this->assertSame(325, $deposit->total_points);
 

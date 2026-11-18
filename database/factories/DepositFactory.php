@@ -53,6 +53,7 @@ class DepositFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => DepositStatus::Verified,
+            'verified_at' => now(),
         ]);
     }
 
