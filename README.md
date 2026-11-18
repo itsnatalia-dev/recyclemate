@@ -71,9 +71,53 @@ Seluruh modul PRD (Fase 0–6) sudah tersedia.
 
    Aplikasi tersedia di <http://localhost:8000>.
 
+## Checklist produksi
+
+Seeder demo (akun contoh, mitra contoh, reward contoh, dan setoran dummy) hanya berjalan saat `APP_ENV` bukan `production`. Di produksi `DatabaseSeeder` hanya mengisi katalog kategori sampah.
+
+1. Siapkan `.env` produksi:
+   - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-anda`
+   - `APP_KEY` baru melalui `php artisan key:generate`
+   - kredensial MySQL khusus aplikasi (bukan `root` tanpa password)
+   - `SESSION_SECURE_COOKIE=true` dan `SESSION_ENCRYPT=true`
+   - konfigurasi `MAIL_*` bila email transaksional dibutuhkan
+2. Aktifkan HTTPS. Header HSTS hanya dikirim untuk request HTTPS.
+3. Bangun dan siapkan aplikasi:
+
+   ```sh
+   composer install --no-dev --optimize-autoloader
+   npm ci
+   npm run build
+   php artisan migrate --force
+   php artisan storage:link
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
+
+4. Buat akun admin pertama:
+
+   ```sh
+   php artisan recyclemate:create-admin
+   ```
+
+   Bisa juga tanpa interaksi:
+
+   ```sh
+   php artisan recyclemate:create-admin --name="Admin" --email="admin@domain-anda" --password="kata-sandi-kuat"
+   ```
+
+5. Jangan menjalankan `migrate:fresh` atau seed data demo di produksi.
+
+### Catatan keamanan
+
+- Verifikasi email belum diwajibkan karena aplikasi tidak bergantung pada email transaksional. Aktifkan `MustVerifyEmail` bila alur email dibutuhkan.
+- Content Security Policy belum diterapkan karena UI memakai Alpine.js dan beberapa skrip inline. Tambahkan CSP berbasis nonce setelah skrip inline dihapus.
+- Registrasi, reset password, dan konfirmasi password dibatasi 6 percobaan per menit per IP.
+
 ## Akun demo
 
-Semua akun memakai password `password`.
+Hanya tersedia pada lingkungan non-produksi (`APP_ENV` lokal atau testing). Semua akun memakai password `password`.
 
 | Peran | Email | Halaman awal |
 |---|---|---|
@@ -103,7 +147,9 @@ Tes berjalan pada SQLite in-memory sesuai `phpunit.xml`, sementara aplikasi loka
 - `app/Models` — model domain beserta relasi dan scope
 - `app/Policies` — otorisasi per peran dan kepemilikan data
 - `app/Http/Middleware/EnsureUserHasRole.php` — middleware alias `role`
+- `app/Http/Middleware/SecurityHeaders.php` — header keamanan untuk semua respons web
+- `app/Console/Commands/CreateAdminCommand.php` — pembuatan akun admin pertama di produksi
 - `database/migrations` — skema lengkap
-- `database/seeders` — kategori, akun demo, mitra, reward
+- `database/seeders` — kategori sampah (selalu) serta data demo (non-produksi)
 - `resources/views/layouts` — layout publik, autentikasi, dan area aplikasi
 - `resources/views/components/ui` — komponen antarmuka (tombol, kartu, badge, alert, dll.)

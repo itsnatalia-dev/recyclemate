@@ -81,4 +81,13 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors('phone');
         $this->assertGuest();
     }
+
+    public function test_registration_is_rate_limited(): void
+    {
+        for ($attempt = 0; $attempt < 6; $attempt++) {
+            $this->post('/register', [])->assertStatus(302);
+        }
+
+        $this->post('/register', [])->assertStatus(429);
+    }
 }

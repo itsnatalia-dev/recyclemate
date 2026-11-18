@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Models\Deposit;
 use App\Models\Partner;
 use App\Models\PointLedger;
+use App\Models\Reward;
 use App\Models\User;
 use App\Models\WasteCategory;
 use Database\Seeders\DatabaseSeeder;
@@ -64,5 +65,25 @@ class DatabaseSeederTest extends TestCase
             $durations->all(),
         );
         $this->assertSame(10, PointLedger::query()->whereIn('user_id', $dummyIds)->count());
+    }
+
+    public function test_demo_data_is_skipped_when_the_environment_is_production(): void
+    {
+        $this->app['env'] = 'production';
+
+        try {
+            $this->artisan('db:seed', [
+                '--class' => DatabaseSeeder::class,
+                '--force' => true,
+            ])->assertSuccessful();
+        } finally {
+            $this->app['env'] = 'testing';
+        }
+
+        $this->assertSame(8, WasteCategory::query()->count());
+        $this->assertSame(0, User::query()->count());
+        $this->assertSame(0, Partner::query()->count());
+        $this->assertSame(0, Reward::query()->count());
+        $this->assertSame(0, Deposit::query()->count());
     }
 }
